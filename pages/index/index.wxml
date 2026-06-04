@@ -1,0 +1,127 @@
+<view class="page">
+  <block wx:if="{{pageMode == 'input'}}">
+    <view class="input-page">
+      <view class="input-header">
+        <view class="header-icon">←</view>
+        <view>
+          <view class="app-title">CBZ-TDM 助手</view>
+          <view class="app-subtitle">卡马西平治疗药物监测</view>
+        </view>
+        <view class="header-icon">⚙</view>
+      </view>
+
+      <view class="form-card">
+        <view class="form-title">检测信息录入</view>
+
+        <view class="field-label">请输入年龄</view>
+        <input type="number" placeholder="（岁）" bindinput="onAge" value="{{age}}" class="input-style" />
+
+        <view class="field-label">请输入单次剂量</view>
+        <input type="number" placeholder="（mg）" bindinput="onDose" value="{{dose}}" class="input-style" />
+
+        <view class="section">
+          <picker mode="selector" range="{{frequencyOptions}}" value="{{frequencyIndex}}" bindchange="onFrequencyChange">
+            <view class="picker-box">
+              <text>给药频率</text>
+              <text>{{frequencyOptions[frequencyIndex]}} ▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="section">
+          <picker mode="selector" range="{{liver_functionOptions}}" value="{{liver_functionIndex}}" bindchange="onLiver_functionChange">
+            <view class="picker-box">
+              <text>肝功能状态</text>
+              <text>{{liver_functionOptions[liver_functionIndex]}} ▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="section">
+          <picker mode="selector" range="{{co_medicationOptions}}" value="{{co_medicationIndex}}" bindchange="onCo_medicationChange">
+            <view class="picker-box">
+              <text>联合用药</text>
+              <text>{{co_medicationOptions[co_medicationIndex]}} ▾</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="field-label">APT-Ago检测浓度（μg/mL）</view>
+        <input type="digit" placeholder="如有检测值请在此输入" bindinput="onRealConc" value="{{realConcentration}}" class="input-style focus-input" />
+
+        <button class="primary-button" bindtap="doCalculate">开始闭环分析</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="result-page">
+      <view class="result-header">
+        <view class="header-icon" bindtap="backToInput">←</view>
+        <view>
+          <view class="app-title">CBZ-TDM 助手</view>
+          <view class="app-subtitle">卡马西平治疗药物监测</view>
+        </view>
+        <view class="header-icon">⚙</view>
+      </view>
+
+      <view class="result-card latest-card {{riskClass}}">
+        <view class="card-title-row">
+          <view class="card-title"><text class="title-mark"></text>最新检测结果</view>
+          <view class="detect-time">检测时间：{{detectionTime}}</view>
+        </view>
+
+        <view class="latest-content">
+          <view class="gauge">
+            <view class="gauge-ring">
+              <view class="concentration">{{displayConcentration}}</view>
+              <view class="unit">μg/mL</view>
+            </view>
+            <view class="range-tag">治疗范围：4 - 12 μg/mL</view>
+          </view>
+
+          <view class="status-block">
+            <view class="face">✓</view>
+            <view class="status-text">
+              <view class="status-title">{{resultTitle}}</view>
+              <view class="status-desc">{{resultDescription}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-card detail-card {{riskClass}}">
+        <view class="card-title"><text class="title-mark"></text>PK计算结果</view>
+        <view class="metric-grid">
+          <view class="metric-item">
+            <view class="metric-label">理论预测浓度</view>
+            <view class="metric-value">{{predicted}} <text>μg/mL</text></view>
+          </view>
+          <view class="metric-item">
+            <view class="metric-label">APT-Ago真实浓度</view>
+            <view class="metric-value">{{displayConcentration}} <text>μg/mL</text></view>
+          </view>
+          <view class="metric-item">
+            <view class="metric-label">误差值</view>
+            <view class="metric-value">{{error}}</view>
+          </view>
+          <view class="metric-item">
+            <view class="metric-label">修正后 CL/F</view>
+            <view class="metric-value">{{newClf}} <text>L/h</text></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="result-card advice-card {{riskClass}}">
+        <view class="card-title"><text class="title-mark"></text>辅助建议</view>
+        <view class="advice-content">
+          <view class="shield">!</view>
+          <view class="advice-text">
+            <view class="advice-title">风险等级：{{riskLevel}}</view>
+            <view class="advice-desc">{{recommendation}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
